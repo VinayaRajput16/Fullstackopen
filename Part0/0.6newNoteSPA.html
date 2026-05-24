@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</head>
+
+<body>
+    <pre class="mermaid">
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: User writes a note and clicks Save
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    activate server
+    Note right of browser: Sends note as JSON — Content-Type: application/json
+    server-->>browser: 201 Created
+    deactivate server
+
+    Note right of browser: No redirect, no page reload — browser updates DOM directly
+  </pre>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+
+</html>
